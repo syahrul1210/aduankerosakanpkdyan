@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borang Aduan Kerosakan - PKD Yan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4; /* Warna latar belakang hijau/biru sangat pudar */
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800 pb-12">
+
+    <!-- Header Banner dengan Gradient -->
+    <div class="bg-gradient-to-r from-blue-900 via-blue-800 to-blue-900 text-white py-8 shadow-lg border-b-4 border-yellow-400">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <!-- Icon/Logo Placeholder -->
+            <div class="bg-white p-3 rounded-full mb-4 shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+            </div>
+            <h1 class="text-2xl font-extrabold md:text-3xl text-center tracking-tight">BORANG ADUAN KEROSAKAN (BANGUNAN/INFRA)</h1>
+            <p class="text-center mt-2 text-blue-100 font-medium text-lg">Pejabat Kesihatan Daerah Yan (PKD Yan)</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+        
+        <!-- Info/Instructions Card -->
+        <div class="bg-white border-l-4 border-blue-500 p-6 rounded-r-xl shadow-md mb-8 hover:shadow-lg transition-shadow">
+            <h2 class="text-lg font-bold text-blue-800 mb-3 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Maklumat & Arahan Penting
+            </h2>
+            <ol class="list-decimal list-outside ml-5 space-y-2 text-sm md:text-base text-gray-700">
+                <li>
+                    <strong>Penggunaan borang ini adalah untuk tujuan aduan kerosakan berikut:</strong>
+                    <ul class="list-disc list-inside ml-4 mt-1 text-gray-500">
+                        <li>Bangunan (dinding, lantai, pintu, grill, pagar, bumbung dll)</li>
+                        <li>Sistem Perpaipan dalam bangunan seperti paip air, pam air dll.</li>
+                        <li>Sistem elektrik bangunan seperti lampu, kipas, soket dll.</li>
+                    </ul>
+                </li>
+                <li>Borang aduan kerosakan manual perlu <strong class="text-blue-700">diisi terlebih dahulu dan disahkan</strong> oleh ketua unit.</li>
+                <li>Borang aduan kerosakan manual dan gambar perlu dimuat naik di kolum berkaitan di bawah.</li>
+                <li>Borang aduan asal/salinan perlulah <strong class="text-blue-700">disimpan oleh ketua unit</strong> untuk rujukan semasa kontraktor membuat lawatan tapak.</li>
+            </ol>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+            <div class="bg-gray-50 px-6 py-4 border-b border-gray-100">
+                <h3 class="text-lg font-bold text-gray-800">Sila Lengkapkan Maklumat Di Bawah</h3>
+            </div>
+            <div class="p-6 sm:p-8">
+                <form id="aduanForm" class="space-y-6">
+                    
+                    <!-- Emel -->
+                    <div>
+                        <label for="emel" class="block text-sm font-semibold text-gray-700 mb-1">Alamat Emel <span class="text-red-500">*</span></label>
+                        <input type="email" id="emel" name="emel" required placeholder="contoh@moh.gov.my" 
+                            class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none">
+                    </div>
+
+                    <!-- Maklumat Pengadu Section -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-gray-100">
+                        <!-- Nama Pengadu -->
+                        <div>
+                            <label for="nama_pengadu" class="block text-sm font-semibold text-gray-700 mb-1">Nama Pengadu <span class="text-red-500">*</span></label>
+                            <input type="text" id="nama_pengadu" name="nama_pengadu" required placeholder="Nama penuh anda"
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none">
+                        </div>
+
+                        <!-- No Telefon -->
+                        <div>
+                            <label for="no_telefon" class="block text-sm font-semibold text-gray-700 mb-1">No. Telefon Pengadu <span class="text-red-500">*</span></label>
+                            <input type="tel" id="no_telefon" name="no_telefon" required placeholder="Cth: 012-3456789"
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Maklumat Kerosakan Section -->
+                    <div class="space-y-6 pt-4 border-t border-gray-100">
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Lokasi Kerosakan -->
+                            <div>
+                                <label for="lokasi" class="block text-sm font-semibold text-gray-700 mb-1">Lokasi Kerosakan Utama <span class="text-red-500">*</span></label>
+                                <select id="lokasi" name="lokasi" required
+                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none">
+                                    <option value="" disabled selected>-- Sila Pilih Lokasi --</option>
+                                    <option value="Unit Pengurusan">Unit Pengurusan</option>
+                                    <option value="Unit Kawalan Penyakit">Unit Kawalan Penyakit</option>
+                                    <option value="Unit Promosi Kesihatan">Unit Promosi Kesihatan</option>
+                                    <option value="Unit Vektor">Unit Vektor</option>
+                                    <option value="OPD KK Guar Chempedak">OPD KK Guar Chempedak</option>
+                                    <option value="MCH KK Guar Chempedak">MCH KK Guar Chempedak</option>
+                                    <option value="Setor Farmasi KK Guar Chempedak">Setor Farmasi KK Guar Chempedak</option>
+                                    <option value="Unit Fisioterapi KK Guar Chempedak">Unit Fisioterapi KK Guar Chempedak</option>
+                                    <option value="Kuaters KK Guar Chempedak">Kuaters KK Guar Chempedak</option>
+                                    <option value="Klinik Desa Simpang Tiga Sg Limau">Klinik Desa Simpang Tiga Sg Limau</option>
+                                    <option value="Klinik Desa Teroi">Klinik Desa Teroi</option>
+                                    <option value="Klinik Desa Ulu Sedaka">Klinik Desa Ulu Sedaka</option>
+                                    <option value="KK Sg Limau Dalam">KK Sg Limau Dalam</option>
+                                    <option value="Kuaters KK Sungai Limau Dalam">Kuaters KK Sungai Limau Dalam</option>
+                                    <option value="Klinik Desa Spg 4 Sedaka">Klinik Desa Spg 4 Sedaka</option>
+                                    <option value="Klinik Desa Sungai Daun Tengah">Klinik Desa Sungai Daun Tengah</option>
+                                    <option value="Klinik Desa Dulang Kechil">Klinik Desa Dulang Kechil</option>
+                                    <option value="Klinik Kesihatan Ibu dan Anak Yan">Klinik Kesihatan Ibu dan Anak Yan</option>
+                                    <option value="Kuaters KKIA Yan">Kuaters KKIA Yan</option>
+                                    <option value="KD Sungai Yan">KD Sungai Yan</option>
+                                    <option value="KD Pauh">KD Pauh</option>
+                                    <option value="KD Singkir">KD Singkir</option>
+                                    <option value="Klinik Kesihatan Permatang Buluh">Klinik Kesihatan Permatang Buluh</option>
+                                    <option value="KD Bukit Besar">KD Bukit Besar</option>
+                                    <option value="KD Kg Pisang">KD Kg Pisang</option>
+                                    <option value="Unit Kesihatan Sekolah">Unit Kesihatan Sekolah</option>
+                                  
+                                </select>
+                            </div>
+
+                            <!-- Tarikh Kerosakan -->
+                            <div>
+                                <label for="tarikh_kerosakan" class="block text-sm font-semibold text-gray-700 mb-1">Tarikh Kerosakan Dikenalpasti <span class="text-red-500">*</span></label>
+                                <input type="date" id="tarikh_kerosakan" name="tarikh_kerosakan" required
+                                    class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Perincian Lokasi -->
+                        <div>
+                            <label for="perincian_lokasi" class="block text-sm font-semibold text-gray-700 mb-1">Perincian Lokasi Kerosakan <span class="text-red-500">*</span></label>
+                            <input type="text" id="perincian_lokasi" name="perincian_lokasi" required 
+                                placeholder="Contoh: Tandas pesakit Blok A, Siling bilik mesyuarat"
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none">
+                            <p class="text-xs text-blue-600 mt-1 italic">Sila nyatakan dengan spesifik di mana kerosakan berlaku.</p>
+                        </div>
+
+                        <!-- Perihal Kerosakan -->
+                        <div>
+                            <label for="perihal_kerosakan" class="block text-sm font-semibold text-gray-700 mb-1">Perihal Kerosakan <span class="text-red-500">*</span></label>
+                            <textarea id="perihal_kerosakan" name="perihal_kerosakan" rows="4" required
+                                placeholder="Contoh:&#10;1. Lampu kalimantang berkelip dan rosak&#10;2. Paip singki bocor teruk"
+                                class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all outline-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Muat Naik Lampiran Section -->
+                    <div class="pt-4 border-t border-gray-100">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Muat Naik Borang Aduan (Manual) & Gambar <span class="text-red-500">*</span></label>
+                        
+                        <div class="mt-1 flex justify-center px-6 pt-6 pb-6 border-2 border-gray-300 border-dashed rounded-lg bg-gray-50 hover:bg-blue-50 hover:border-blue-400 transition-colors cursor-pointer" onclick="document.getElementById('lampiran').click()">
+                            <div class="space-y-2 text-center">
+                                <svg class="mx-auto h-12 w-12 text-blue-500" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <div class="flex text-sm text-gray-600 justify-center">
+                                    <label for="lampiran" class="relative cursor-pointer bg-transparent rounded-md font-medium text-blue-700 hover:text-blue-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-blue-500">
+                                        <span>Klik untuk pilih fail gambar/PDF</span>
+                                        <input id="lampiran" name="lampiran" type="file" class="sr-only" accept="image/*,.pdf" required>
+                                    </label>
+                                </div>
+                                <p class="text-xs text-gray-500">PNG, JPG, PDF (Saiz maksima cadangan 5MB)</p>
+                                <!-- File indicator -->
+                                <div id="file-indicator" class="hidden mt-3 inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                                    <svg class="mr-1.5 h-4 w-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                    <span id="file-name-text">Fail dipilih</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs text-red-500 mt-2 text-center font-medium">* Pastikan borang manual telah disahkan oleh Ketua Unit sebelum dimuat naik berserta gambar kerosakan.</p>
+                    </div>
+
+                    <!-- Error message area (hidden by default) -->
+                    <div id="errorMessage" class="hidden bg-red-50 border-l-4 border-red-500 p-4 mb-4">
+                        <p class="text-sm text-red-700 font-medium" id="errorText">Sesuatu ralat telah berlaku. Sila cuba lagi.</p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-6">
+                        <button type="submit" id="submitBtn"
+                            class="w-full flex justify-center items-center py-4 px-4 border border-transparent rounded-xl shadow-lg text-base font-bold text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all transform hover:-translate-y-0.5">
+                            <span id="btnText">HANTAR ADUAN KEROSAKAN</span>
+                            <svg id="loadingSpinner" class="hidden animate-spin ml-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed z-50 inset-0 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-900 bg-opacity-75 transition-opacity backdrop-blur-sm" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <div class="sm:flex sm:items-start flex-col items-center">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-16 w-16 rounded-full bg-green-100 sm:mx-0 mb-4">
+                            <svg class="h-8 w-8 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <div class="mt-3 text-center sm:mt-0 sm:text-center">
+                            <h3 class="text-xl leading-6 font-bold text-gray-900" id="modal-title">Aduan Berjaya Dihantar!</h3>
+                            <div class="mt-3">
+                                <p class="text-sm text-gray-600">Terima kasih. Aduan kerosakan anda telah direkodkan dengan jayanya ke pangkalan data. Pihak penyelenggara akan mengambil tindakan sewajarnya.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-4 sm:px-6 flex justify-center">
+                    <button type="button" onclick="closeModal()" class="w-full inline-flex justify-center rounded-lg border border-transparent shadow-sm px-6 py-3 bg-blue-700 text-base font-medium text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 sm:w-auto sm:text-sm">
+                        Tutup & Kembali
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script for interaction & AppScript Submission -->
+    <script>
+        // MASUKKAN URL WEB APP ANDA DI SINI
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwwwFezrAv2mFnyS2OJSEv90NDvKEOumLQYpHoRwsGd7gCiuLBP6mMyKvsId6WY9xUl/exec"; 
+
+        // Update UI when file is selected
+        document.getElementById('lampiran').addEventListener('change', function(e) {
+            const indicator = document.getElementById('file-indicator');
+            const nameText = document.getElementById('file-name-text');
+            if (this.files.length > 0) {
+                nameText.textContent = this.files[0].name;
+                indicator.classList.remove('hidden');
+            } else {
+                indicator.classList.add('hidden');
+            }
+        });
+
+        // Handle form submission
+        document.getElementById('aduanForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // UI States
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const spinner = document.getElementById('loadingSpinner');
+            const errorMsg = document.getElementById('errorMessage');
+            
+            // Set Loading state
+            submitBtn.disabled = true;
+            submitBtn.classList.replace('bg-blue-700', 'bg-blue-400');
+            submitBtn.classList.replace('hover:bg-blue-800', 'hover:bg-blue-400');
+            btnText.textContent = 'SEDANG DIHANTAR...';
+            spinner.classList.remove('hidden');
+            errorMsg.classList.add('hidden');
+
+            // Gather Data
+            const formData = new FormData(this);
+            const dataObj = Object.fromEntries(formData.entries());
+            
+            // Read File as Base64
+            const fileInput = document.getElementById('lampiran');
+            let filePromise = Promise.resolve(); // Default empty promise if no file
+
+            if (fileInput.files.length > 0) {
+                const file = fileInput.files[0];
+                filePromise = new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        dataObj.fileData = event.target.result.split(',')[1]; // Get only the base64 string part
+                        dataObj.fileName = file.name;
+                        dataObj.mimeType = file.type;
+                        resolve();
+                    };
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            try {
+                // Wait for file to be converted
+                await filePromise;
+
+                // Cek URL (Peringatan kepada pengguna jika URL belum ditukar)
+                if(APPS_SCRIPT_URL === "MASUKKAN_URL_WEB_APP_ANDA_DI_SINI") {
+                    throw new Error("Sila tukar APPS_SCRIPT_URL di dalam fail HTML kepada URL Web App yang sebenar.");
+                }
+
+                // Send to Google Apps Script
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    // Gunakan text/plain untuk elak masalah CORS (Cross-Origin Resource Sharing)
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8',
+                    },
+                    body: JSON.stringify(dataObj)
+                });
+
+                const result = await response.json();
+                
+                if (result.status === 'success') {
+                    // Show Success Modal
+                    document.getElementById('successModal').classList.remove('hidden');
+                } else {
+                    throw new Error(result.message || "Ralat pada pelayan.");
+                }
+
+            } catch (error) {
+                console.error("Ralat:", error);
+                document.getElementById('errorText').textContent = error.message || "Gagal menghantar aduan. Sila semak sambungan internet anda.";
+                errorMsg.classList.remove('hidden');
+            } finally {
+                // Reset Loading state
+                submitBtn.disabled = false;
+                submitBtn.classList.replace('bg-blue-400', 'bg-blue-700');
+                submitBtn.classList.replace('hover:bg-blue-400', 'hover:bg-blue-800');
+                btnText.textContent = 'HANTAR ADUAN KEROSAKAN';
+                spinner.classList.add('hidden');
+            }
+        });
+
+        // Function to close modal and reset form
+        function closeModal() {
+            document.getElementById('successModal').classList.add('hidden');
+            document.getElementById('aduanForm').reset();
+            document.getElementById('file-indicator').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
